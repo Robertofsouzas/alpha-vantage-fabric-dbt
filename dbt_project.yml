@@ -1,0 +1,28 @@
+name: alpha_vantage_fundamentos
+version: 1.0.0
+config-version: 2
+profile: alpha_vantage_fundamentos
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+docs-paths: ["docs"]
+clean-targets: ["target", "dbt_packages"]
+require-dbt-version: [">=1.8.0", "<2.0.0"]
+vars:
+  silver_database: lh_silver
+  silver_schema: dbo
+models:
+  alpha_vantage_fundamentos:
+    staging:
+      +materialized: view
+      +schema: staging
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold
+seeds:
+  alpha_vantage_fundamentos:
+    +schema: silver

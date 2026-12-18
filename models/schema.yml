@@ -1,0 +1,67 @@
+version: 2
+seeds:
+  - name: empresas
+    description: Cadastro das 10 empresas (ADRs brasileiras) do projeto.
+    columns:
+      - name: ticker
+        tests: [unique, not_null]
+      - name: tipo_empresa
+        tests:
+          - accepted_values: {values: [banco, industria]}
+models:
+  - name: dim_empresa
+    description: Dimensão empresa.
+    columns:
+      - name: sk_empresa
+        tests: [unique, not_null]
+      - name: empresa
+        tests: [unique, not_null]
+  - name: dim_tempo
+    description: Dimensão tempo por data de fim de período.
+    columns:
+      - name: sk_tempo
+        tests: [unique, not_null]
+      - name: data_fim_periodo
+        tests: [unique, not_null]
+  - name: fato_resultado
+    description: Fato do demonstrativo de resultado, grão empresa + tipo de período + data.
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]
+      - name: sk_empresa
+        tests:
+          - relationships: {to: ref('dim_empresa'), field: sk_empresa}
+      - name: sk_tempo
+        tests:
+          - relationships: {to: ref('dim_tempo'), field: sk_tempo}
+      - name: tipo_periodo
+        tests:
+          - accepted_values: {values: [anual, trimestral]}
+      - name: moeda
+        tests: [not_null]
+  - name: fato_balanco
+    description: Fato do balanço patrimonial, grão empresa + tipo de período + data.
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]
+      - name: sk_empresa
+        tests:
+          - relationships: {to: ref('dim_empresa'), field: sk_empresa}
+      - name: sk_tempo
+        tests:
+          - relationships: {to: ref('dim_tempo'), field: sk_tempo}
+      - name: tipo_periodo
+        tests:
+          - accepted_values: {values: [anual, trimestral]}
+      - name: moeda
+        tests: [not_null]
+  - name: indicadores_resultado
+    description: Gold de margens, crescimento YoY, qualidade do lucro e imposto efetivo.
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]
+  - name: indicadores_balanco
+    description: Gold de liquidez, endividamento, ROE e ROA.
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]

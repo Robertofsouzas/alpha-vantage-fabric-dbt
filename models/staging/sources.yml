@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: lh_silver
+    database: "{{ var('silver_database') }}"
+    schema: "{{ var('silver_schema') }}"
+    description: Tabelas Delta padronizadas no lakehouse silver do Fabric.
+    tables:
+      - name: fundamentos_resultado
+        description: Demonstrativo de resultado padronizado em português.
+      - name: fundamentos_balanco
+        description: Balanço patrimonial padronizado em português.

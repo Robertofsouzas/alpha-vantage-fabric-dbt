@@ -1,0 +1,13 @@
+# Exemplo sem segredos. No Fabric dbt job, a conexao e configurada no portal.
+alpha_vantage_fundamentos:
+  target: feature
+  outputs:
+    feature:
+      type: fabric
+      driver: "ODBC Driver 18 for SQL Server"
+      server: "<endpoint-do-wh_av>"
+      port: 1433
+      database: wh_av
+      schema: dbo
+      authentication: CLI
+      threads: 4

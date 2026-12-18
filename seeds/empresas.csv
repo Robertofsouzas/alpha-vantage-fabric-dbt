@@ -1,0 +1,11 @@
+ticker,nome_empresa,setor,tipo_empresa,moeda_principal
+PBR,Petrobras,Energia,industria,USD
+VALE,Vale,Mineração,industria,USD
+JBS,JBS,Alimentos,industria,BRL
+SUZ,Suzano,Papel e celulose,industria,BRL
+ABEV,Ambev,Bebidas,industria,BRL
+ITUB,Itaú Unibanco,Bancos,banco,BRL
+BBD,Bradesco,Bancos,banco,BRL
+NU,Nubank,Bancos,banco,USD
+GGB,Gerdau,Siderurgia,industria,BRL
+UGP,Ultrapar,Distribuição de combustíveis,industria,BRL
