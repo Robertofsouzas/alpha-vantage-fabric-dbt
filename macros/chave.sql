@@ -7,5 +7,5 @@
 {% endmacro %}
 {% macro razao(numerador, denominador) %}
     case when {{ denominador }} is not null and {{ denominador }} <> 0
-         then cast({{ numerador }} / {{ denominador }} as decimal(18,6)) end
+         then try_cast(cast({{ numerador }} as float) / cast({{ denominador }} as float) as decimal(18,6)) end
 {% endmacro %}

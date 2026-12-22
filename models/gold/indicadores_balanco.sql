@@ -30,7 +30,7 @@ select
     divida_total_calc - coalesce(caixa_aplicacoes_calc,0) as divida_liquida,
     {{ razao('ativo_circulante','passivo_circulante') }} as liquidez_corrente,
     case when passivo_circulante is not null and passivo_circulante <> 0
-         then cast((ativo_circulante - coalesce(estoque,0)) / passivo_circulante as decimal(18,6)) end as liquidez_seca,
+         then try_cast(cast(ativo_circulante - coalesce(estoque,0) as float) / cast(passivo_circulante as float) as decimal(18,6)) end as liquidez_seca,
     {{ razao('caixa_aplicacoes_calc','passivo_circulante') }} as liquidez_imediata,
     {{ razao('passivo_total','ativo_total') }} as endividamento_geral,
     {{ razao('passivo_total','patrimonio_liquido') }} as participacao_capital_terceiros,

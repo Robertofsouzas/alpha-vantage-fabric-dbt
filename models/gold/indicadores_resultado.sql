@@ -22,9 +22,9 @@ select
     {{ razao('lucro_liquido','receita_total') }} as margem_liquida,
     {{ razao('ebitda','receita_total') }} as margem_ebitda,
     case when receita_base is not null and receita_base <> 0
-         then cast((receita_total - receita_base) / abs(receita_base) as decimal(18,6)) end as crescimento_receita_yoy,
+         then try_cast(cast(receita_total - receita_base as float) / cast(abs(receita_base) as float) as decimal(18,6)) end as crescimento_receita_yoy,
     case when lucro_base is not null and lucro_base <> 0
-         then cast((lucro_liquido - lucro_base) / abs(lucro_base) as decimal(18,6)) end as crescimento_lucro_yoy,
+         then try_cast(cast(lucro_liquido - lucro_base as float) / cast(abs(lucro_base) as float) as decimal(18,6)) end as crescimento_lucro_yoy,
     {{ razao('lucro_operacional','lucro_liquido') }} as qualidade_lucro,
     {{ razao('imposto_renda','lucro_antes_impostos') }} as taxa_efetiva_imposto,
     processado_em
