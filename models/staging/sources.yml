@@ -9,3 +9,7 @@ sources:
         description: Demonstrativo de resultado padronizado em português.
       - name: fundamentos_balanco
         description: Balanço patrimonial padronizado em português.
+      - name: fundamentos_fluxo_caixa
+        description: Fluxo de caixa padronizado em português.
+      - name: fundamentos_dividendos
+        description: Eventos de dividendos por data ex-dividendo (NU vazio legítimo).

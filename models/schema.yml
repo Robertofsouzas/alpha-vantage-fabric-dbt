@@ -65,3 +65,39 @@ models:
     columns:
       - name: sk_fato
         tests: [unique, not_null]
+  - name: fato_fluxo_caixa
+    description: Fato do fluxo de caixa, grão empresa + tipo de período + data.
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]
+      - name: sk_empresa
+        tests:
+          - relationships: {to: ref('dim_empresa'), field: sk_empresa}
+      - name: sk_tempo
+        tests:
+          - relationships: {to: ref('dim_tempo'), field: sk_tempo}
+      - name: tipo_periodo
+        tests:
+          - accepted_values: {values: [anual, trimestral]}
+      - name: moeda
+        tests: [not_null]
+  - name: fato_dividendos
+    description: Fato de eventos de dividendos, grão empresa + data ex + valor por ação.
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]
+      - name: sk_empresa
+        tests:
+          - relationships: {to: ref('dim_empresa'), field: sk_empresa}
+      - name: valor_por_acao
+        tests: [not_null]
+  - name: indicadores_fluxo_caixa
+    description: Gold de FCO, capex, FCF, conversão de caixa e payout.
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]
+  - name: indicadores_dividendos
+    description: Gold anual de dividendos por ação, total pago e payout (yield sem preço fica nulo).
+    columns:
+      - name: sk_fato
+        tests: [unique, not_null]
