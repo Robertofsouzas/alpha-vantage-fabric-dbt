@@ -30,10 +30,10 @@ models:
         tests: [unique, not_null]
       - name: sk_empresa
         tests:
-          - relationships: {to: ref('dim_empresa'), field: sk_empresa}
+          - relationships: {arguments: {to: ref('dim_empresa'), field: sk_empresa}}
       - name: sk_tempo
         tests:
-          - relationships: {to: ref('dim_tempo'), field: sk_tempo}
+          - relationships: {arguments: {to: ref('dim_tempo'), field: sk_tempo}}
       - name: tipo_periodo
         tests:
           - accepted_values: {values: [anual, trimestral]}
@@ -46,10 +46,10 @@ models:
         tests: [unique, not_null]
       - name: sk_empresa
         tests:
-          - relationships: {to: ref('dim_empresa'), field: sk_empresa}
+          - relationships: {arguments: {to: ref('dim_empresa'), field: sk_empresa}}
       - name: sk_tempo
         tests:
-          - relationships: {to: ref('dim_tempo'), field: sk_tempo}
+          - relationships: {arguments: {to: ref('dim_tempo'), field: sk_tempo}}
       - name: tipo_periodo
         tests:
           - accepted_values: {values: [anual, trimestral]}
